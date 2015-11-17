@@ -31,6 +31,15 @@ Look in the rest of your output for a material definition. Are you defining a Mo
 
 
 ^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
+IndexError: list index out of range
+
+Look in the output above this error message. If you see a complaint about a get_volume('name') or get_builder('name') function, then the volume or builder name is not in the builder's ordered dictionary. This builder is not necessarily self, and if you are getting a volume, it is probably a builder that you got sometime earlier which lacks the volume name. Investigate this by printing the ordered dictionary in which you are looking for 'name':
+
+print self.builders
+
+or
+
+print self.XYZBuilder.volumes
 
 
 ^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
