@@ -24,5 +24,13 @@ You are creating a gegede schema object (shape/volume/position/rotation/placemen
 
 
 ^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
+ValueError: too many values to unpack
+
+Look in the rest of your output for a material definition. Are you defining a Molecule of only one element? This is a weird thing about python syntax: You need to put a comma after that one element in the elements=() list. For example:
+   ArTarget = g.matter.Molecule("ArgonTarget", density="0.233*g/cc", elements=(("argon",1),))
+
+
 ^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
+
+
 ^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
