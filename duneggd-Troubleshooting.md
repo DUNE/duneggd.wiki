@@ -1,0 +1,28 @@
+^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
+AttributeError: 'module' object has no attribute 'XYZBuilder'
+
+Make sure everything in cfg file is spelled correctly.
+
+
+^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
+    print 'No such builder configuration section: "bname"' % bname
+TypeError: not all arguments converted during string formatting
+
+Make sure all subbuilder names correspond to a subbuilder section.
+
+
+^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
+AttributeError: 'XYZBuilder' object has no attribute 'abc'
+
+Make sure you aren't using 'self.abc' for parameters defined inside of a function - their scope is only in the function!
+
+
+^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
+ValueError: Instance "XYZ" of type Placement already in OrderedDict([(....MUCH OUTPUT........
+
+You are creating a gegede schema object (shape/volume/position/rotation/placement) more than once with the exact same name. This might be happening if you have multiple configurations of the same builder, and have not included self.name, which will be *unique* for each configuration of the builder, in all of the object names. This could also be happening inside of a for loop making repeated placements, in which case you will want to add +str(index) into the name. Or perhaps you are naming the Position and Placement of a volume the same thing.
+
+
+^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
+^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
+^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
