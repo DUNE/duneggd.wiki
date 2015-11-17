@@ -43,6 +43,6 @@ print self.XYZBuilder.volumes
 
 If you see get_volume('name') in the output, check that you've added the volume in XYZBuilder like so:
 
-self.add_volume('name')
+self.add_volume(namedvol_lv)
 
 ^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
